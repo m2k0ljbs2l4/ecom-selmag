@@ -4,6 +4,9 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+//public record Product(Integer id, String title, String details) {
+//}
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
