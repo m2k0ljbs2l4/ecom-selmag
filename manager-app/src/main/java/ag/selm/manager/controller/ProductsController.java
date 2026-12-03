@@ -32,9 +32,9 @@ public class ProductsController {
         return "redirect:/catalogue/products/list";
     }
 
-    @GetMapping("/{productId:\\d+}")
-    public String getProduct(@PathVariable("productId") Integer productId, Model model) {
-        model.addAttribute("product", this.productService.findProduct(productId).orElseThrow());
-        return "/catalogue/products/product";
-    }
+//    @GetMapping("/{productId:\\d+}")
+//    public String getProduct(@PathVariable("productId") Integer productId, Model model) {
+//        model.addAttribute("product", this.productService.findProduct(productId).orElseThrow());
+//        return "/catalogue/products/product";
+//    }
 }
