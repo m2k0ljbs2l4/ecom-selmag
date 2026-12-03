@@ -1,14 +1,11 @@
-package ag.selm.manager.service;
+package ag.selm.manager.client;
 
 import ag.selm.manager.entity.Product;
-import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
-@Service
-public interface ProductService {
-
+public interface ProductsRestClient {
     public List<Product> findAllProducts();
 
     Product createProduct(String title, String details);
