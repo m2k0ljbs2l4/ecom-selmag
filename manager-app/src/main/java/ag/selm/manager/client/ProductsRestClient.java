@@ -8,6 +8,8 @@ import java.util.Optional;
 public interface ProductsRestClient {
     public List<Product> findAllProducts();
 
+    public List<Product> findAllProducts(String filter);
+
     Product createProduct(String title, String details);
 
     Optional<Product> findProduct(Integer productId);
