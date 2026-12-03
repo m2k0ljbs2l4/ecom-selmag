@@ -9,6 +9,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @Controller
 @RequiredArgsConstructor
 @RequestMapping("/catalogue/products")
@@ -17,9 +19,16 @@ public class ProductsController {
     private final ProductsRestClient productsRestClient;
 
     @GetMapping("/list")
-    public String getProductsList(Model model) {
-        model.addAttribute("products", this.productsRestClient.findAllProducts());
-        return "/catalogue/products/list";
+    public String getProductsList(Model model, @RequestParam(value = "filter", required = false) String filter) {
+        List<Product> products;
+        if (filter != null && !filter.isEmpty()) {
+            products = this.productsRestClient.findAllProducts(filter);
+            model.addAttribute("filter", filter);
+        } else {
+            products = this.productsRestClient.findAllProducts();
+        }
+        model.addAttribute("products", products);
+        return "catalogue/products/list";
     }
 
     @GetMapping("/create")

@@ -3,13 +3,12 @@ package ag.selm.catalogue.service;
 import ag.selm.catalogue.entity.Product;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 import java.util.Optional;
 
 @Service
 public interface ProductService {
 
-    public List<Product> findAllProducts();
+    public Iterable<Product> findAllProducts(String filter);
 
     Product createProduct(String title, String details);
 
