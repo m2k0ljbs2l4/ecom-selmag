@@ -5,6 +5,9 @@ import ag.selm.feedback.entity.ProductReview;
 import ag.selm.feedback.service.ProductReviewsService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.mongodb.core.ReactiveMongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ProblemDetail;
@@ -22,10 +25,16 @@ import reactor.core.publisher.Mono;
 public class ProductReviewsRestController {
 
     private final ProductReviewsService productReviewsService;
+    private final ReactiveMongoTemplate reactiveMongoTemplate;
 
-    @GetMapping("/by-product-id/{productId:\\d+}")
+//    @GetMapping("/by-product-id/{productId:\\d+}")
+//    public Flux<ProductReview> findProductReviewsByProductId(@PathVariable("productId") Integer productId) {
+//        return this.productReviewsService.findProductReviewsByProduct(productId);
+//    }
+    @GetMapping("by-product-id/{productId:\\d+}")
     public Flux<ProductReview> findProductReviewsByProductId(@PathVariable("productId") Integer productId) {
-        return this.productReviewsService.findProductReviewsByProduct(productId);
+        return this.reactiveMongoTemplate
+                .find(Query.query(Criteria.where("productId").is(productId)), ProductReview.class);
     }
 
     @PostMapping

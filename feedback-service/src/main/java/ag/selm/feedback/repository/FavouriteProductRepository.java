@@ -1,15 +1,14 @@
 package ag.selm.feedback.repository;
 
 import ag.selm.feedback.entity.FavouriteProduct;
+import org.springframework.data.mongodb.repository.ReactiveMongoRepository;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-public interface FavouriteProductRepository {
-    Mono<FavouriteProduct> save(FavouriteProduct favouriteProduct);
+import java.util.UUID;
 
+public interface FavouriteProductRepository extends ReactiveMongoRepository<FavouriteProduct, UUID> {
     Mono<Void> deleteByProductId(Integer productId);
 
     Mono<FavouriteProduct> findByProductId(Integer productId);
-
-    Flux<FavouriteProduct> findAll();
 }
