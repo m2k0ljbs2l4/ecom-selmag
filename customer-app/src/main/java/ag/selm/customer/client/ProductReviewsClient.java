@@ -1,13 +1,12 @@
-package ag.selm.customer.service;
+package ag.selm.customer.client;
 
+import ag.selm.customer.entity.Product;
 import ag.selm.customer.entity.ProductReview;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-public interface ProductReviewsService {
+public interface ProductReviewsClient {
+    Flux<ProductReview> findProductReviewsByProductId(Integer productId);
 
     Mono<ProductReview> createProductReview(Integer productId, Integer rating, String review);
-
-    Flux<ProductReview> findProductReviewsByProduct(Integer productId);
-
 }
