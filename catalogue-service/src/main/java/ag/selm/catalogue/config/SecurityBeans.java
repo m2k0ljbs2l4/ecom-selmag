@@ -16,7 +16,7 @@ public class SecurityBeans {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
                 .authorizeHttpRequests(authorizeHttpRequests -> authorizeHttpRequests
-                        .requestMatchers(HttpMethod.POST, "/catalogue-api/products/")
+                        .requestMatchers(HttpMethod.POST, "/catalogue-api/products")
                         .hasAnyAuthority("SCOPE_edit_catalogue")
                         .requestMatchers(HttpMethod.PATCH, "/catalogue-api/products/{productId:\\d+}")
                         .hasAnyAuthority("SCOPE_edit_catalogue")
