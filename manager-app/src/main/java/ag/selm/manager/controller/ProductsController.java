@@ -33,7 +33,7 @@ public class ProductsController {
 
     @GetMapping("/create")
     public String getNewProductPage() {
-        return "/catalogue/products/new_product";
+        return "catalogue/products/new_product";
     }
 
     @PostMapping("/create")
@@ -45,7 +45,7 @@ public class ProductsController {
         } catch (BadRequestException exception) {
             model.addAttribute("payload", payload);
             model.addAttribute("errors", exception.getErrors());
-            return "/catalogue/products/new_product";
+            return "catalogue/products/new_product";
         }
     }
 
