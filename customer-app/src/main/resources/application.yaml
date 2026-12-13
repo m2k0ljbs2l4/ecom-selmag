@@ -1,8 +1,8 @@
 server:
-  port: 8082
+  port: 8083
 selmag:
   services:
     catalogue:
       uri: http://localhost:8081
     feedback:
-      uri: http://localhost:8083
+      uri: http://localhost:8084

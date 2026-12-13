@@ -27,7 +27,7 @@ public class ProductsController {
         return this.productsWebClient.findAllProducts(filter)
                 .collectList()
                 .doOnNext(products -> model.addAttribute("products", products))
-                .thenReturn("/customer/products/list");
+                .thenReturn("customer/products/list");
     }
 
     @GetMapping("/favourites")
@@ -40,7 +40,7 @@ public class ProductsController {
                         .filter(product -> favouriteProducts.contains(product.id()))
                         .collectList()
                         .doOnNext(products -> model.addAttribute("products", products)))
-                .thenReturn("/customer/products/favourites");
+                .thenReturn("customer/products/favourites");
 
 
     }

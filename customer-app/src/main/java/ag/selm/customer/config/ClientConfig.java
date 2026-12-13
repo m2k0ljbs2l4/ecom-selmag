@@ -20,7 +20,7 @@ public class ClientConfig {
 
     @Bean
     public WebClientFavouriteProductsClientImpl webClientFavouriteProductsClient(
-            @Value("${selmag.services.feedback.uri:http://localhost:8083}") String feedbackBaseUrl
+            @Value("${selmag.services.feedback.uri:http://localhost:8084}") String feedbackBaseUrl
     ) {
         return new WebClientFavouriteProductsClientImpl(WebClient.builder()
                 .baseUrl(feedbackBaseUrl)
@@ -29,7 +29,7 @@ public class ClientConfig {
 
     @Bean
     public WebClientProductReviewsClientImpl webClientProductReviewsClient(
-            @Value("${selmag.services.feedback.uri:http://localhost:8083}") String feedbackBaseUrl
+            @Value("${selmag.services.feedback.uri:http://localhost:8084}") String feedbackBaseUrl
     ) {
         return new WebClientProductReviewsClientImpl(WebClient.builder()
                 .baseUrl(feedbackBaseUrl)

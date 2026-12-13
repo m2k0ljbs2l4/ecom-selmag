@@ -40,7 +40,7 @@ public class ProductController {
                 .then(
                         this.favouriteProductsClient.findFavouriteProductByProduct(id)
                                 .doOnNext(favouriteProduct -> model.addAttribute("inFavourite", true)))
-                .thenReturn("/customer/products/product");
+                .thenReturn("customer/products/product");
     }
 
     @PostMapping("/add-to-favourites")
@@ -77,13 +77,13 @@ public class ProductController {
                     model.addAttribute("errors", exception.getErrors());
                     return this.favouriteProductsClient.findFavouriteProductByProduct(id)
                             .doOnNext(favouriteProduct -> model.addAttribute("inFavourite", true))
-                            .thenReturn("/customer/products/product");
+                            .thenReturn("customer/products/product");
                 });
     }
 
     @ExceptionHandler(NoSuchElementException.class)
     public String handleNoSuchElementException(NoSuchElementException exception, Model model) {
         model.addAttribute("error", exception.getMessage());
-        return "/errors/404";
+        return "errors/404";
     }
 }
