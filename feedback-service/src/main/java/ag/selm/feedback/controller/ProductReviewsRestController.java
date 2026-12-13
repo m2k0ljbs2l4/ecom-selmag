@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.validation.ObjectError;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.support.WebExchangeBindException;
@@ -27,23 +28,25 @@ public class ProductReviewsRestController {
     private final ProductReviewsService productReviewsService;
     private final ReactiveMongoTemplate reactiveMongoTemplate;
 
-//    @GetMapping("/by-product-id/{productId:\\d+}")
-//    public Flux<ProductReview> findProductReviewsByProductId(@PathVariable("productId") Integer productId) {
-//        return this.productReviewsService.findProductReviewsByProduct(productId);
-//    }
-    @GetMapping("by-product-id/{productId:\\d+}")
+    @GetMapping("/by-product-id/{productId:\\d+}")
     public Flux<ProductReview> findProductReviewsByProductId(@PathVariable("productId") Integer productId) {
-        return this.reactiveMongoTemplate
-                .find(Query.query(Criteria.where("productId").is(productId)), ProductReview.class);
+        return this.productReviewsService.findProductReviewsByProduct(productId);
     }
+//    @GetMapping("by-product-id/{productId:\\d+}")
+//    public Flux<ProductReview> findProductReviewsByProductId(@PathVariable("productId") Integer productId) {
+//        return this.reactiveMongoTemplate
+//                .find(Query.query(Criteria.where("productId").is(productId)), ProductReview.class);
+//    }
 
     @PostMapping
     public Mono<ResponseEntity<ProductReview>> createProductReview(
+            Mono<JwtAuthenticationToken> authenticationTokenMono,
             @Valid @RequestBody Mono<NewProductReviewPayload> payloadMono,
             UriComponentsBuilder uriComponentsBuilder) {
-        return payloadMono
-                .flatMap(payload -> this.productReviewsService.createProductReview(payload.productId(),
-                        payload.rating(), payload.review()))
+        return authenticationTokenMono
+                .flatMap(token -> payloadMono
+                        .flatMap(payload -> this.productReviewsService.createProductReview(payload.productId(),
+                                payload.rating(), payload.review(), token.getToken().getSubject())))
                 .map(productReview -> ResponseEntity
                         .created(uriComponentsBuilder.replacePath("/feedback-api/product-reviews/{id}")
                                 .build(productReview.getId()))

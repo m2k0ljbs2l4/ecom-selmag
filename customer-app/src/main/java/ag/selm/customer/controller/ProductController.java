@@ -8,9 +8,12 @@ import ag.selm.customer.controller.payload.NewProductReviewPayload;
 import ag.selm.customer.entity.Product;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.web.reactive.result.view.CsrfRequestDataValueProcessor;
+import org.springframework.security.web.server.csrf.CsrfToken;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 
 import java.util.NoSuchElementException;
@@ -24,6 +27,14 @@ public class ProductController {
     private final ProductsWebClient productsWebClient;
     private final FavouriteProductsClient favouriteProductsClient;
     private final ProductReviewsClient productReviewsClient;
+
+    @ModelAttribute
+    public Mono<CsrfToken> loadCsrfToken(ServerWebExchange exchange) {
+        return exchange.<Mono<CsrfToken>>getAttribute(
+                        CsrfToken.class.getName())
+                .doOnSuccess(token -> exchange.getAttributes()
+                        .put(CsrfRequestDataValueProcessor.DEFAULT_CSRF_ATTR_NAME, token));
+    }
 
     @ModelAttribute(name = "product", binding = false)
     public Mono<Product> loadProduct(@PathVariable("productId") Integer id) {
@@ -40,7 +51,7 @@ public class ProductController {
                 .then(
                         this.favouriteProductsClient.findFavouriteProductByProduct(id)
                                 .doOnNext(favouriteProduct -> model.addAttribute("inFavourite", true)))
-                .thenReturn("/customer/products/product");
+                .thenReturn("customer/products/product");
     }
 
     @PostMapping("/add-to-favourites")
@@ -77,13 +88,13 @@ public class ProductController {
                     model.addAttribute("errors", exception.getErrors());
                     return this.favouriteProductsClient.findFavouriteProductByProduct(id)
                             .doOnNext(favouriteProduct -> model.addAttribute("inFavourite", true))
-                            .thenReturn("/customer/products/product");
+                            .thenReturn("customer/products/product");
                 });
     }
 
     @ExceptionHandler(NoSuchElementException.class)
     public String handleNoSuchElementException(NoSuchElementException exception, Model model) {
         model.addAttribute("error", exception.getMessage());
-        return "/errors/404";
+        return "errors/404";
     }
 }
