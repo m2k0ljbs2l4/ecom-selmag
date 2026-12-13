@@ -11,4 +11,10 @@ public interface FavouriteProductRepository extends ReactiveMongoRepository<Favo
     Mono<Void> deleteByProductId(Integer productId);
 
     Mono<FavouriteProduct> findByProductId(Integer productId);
+
+    Flux<FavouriteProduct> findAllByUserId(String userId);
+
+    Mono<Void> deleteByProductIdAndUserId(Integer productId, String userId);
+
+    Mono<FavouriteProduct> findByProductIdAndUserId(Integer productId, String userId);
 }

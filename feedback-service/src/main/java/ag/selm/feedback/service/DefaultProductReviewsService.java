@@ -17,9 +17,9 @@ public class DefaultProductReviewsService implements ProductReviewsService {
 
 
     @Override
-    public Mono<ProductReview> createProductReview(Integer productId, Integer rating, String review) {
+    public Mono<ProductReview> createProductReview(Integer productId, Integer rating, String review, String userId) {
         return this.productReviewRepository.save(
-                new ProductReview(UUID.randomUUID(), productId, rating, review));
+                new ProductReview(UUID.randomUUID(), productId, rating, review, userId));
     }
 
     @Override
