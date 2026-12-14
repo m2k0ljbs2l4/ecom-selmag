@@ -10,6 +10,14 @@ selmag:
       registration-id: keycloak
 
 spring:
+  boot:
+    admin:
+      client:
+        url: http://localhost:8085
+        instance:
+          name: manager-app
+          service-host-type: ip
+        enabled: true
   datasource:
     url: jdbc:postgresql://localhost:5435/manager
     username: manager
@@ -26,6 +34,9 @@ spring:
 
   security:
     oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8082/realms/selmag
       client:
         provider:
           keycloak:
@@ -40,3 +51,20 @@ spring:
               - view_catalogue
               - edit_catalogue
               - microprofile-jwt
+          metrics:
+            provider: keycloak
+            authorization-grant-type: client_credentials
+            scope:
+              - metrics_server
+            client-id: manager-app-metrics-client
+            client-secret: 1MLOxSkbXEDLztuNsspg0Ggt3VkHl9yi
+management:
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: '*'

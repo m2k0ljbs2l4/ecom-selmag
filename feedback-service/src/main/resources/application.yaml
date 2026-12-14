@@ -1,6 +1,14 @@
 server:
   port: 8084
 spring:
+  boot:
+    admin:
+      client:
+        url: http://localhost:8085
+        instance:
+          name: feedback-service
+          service-host-type: ip
+        enabled: true
   data:
     mongodb:
       uri: mongodb://localhost:27017/feedback
@@ -9,3 +17,24 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: http://localhost:8082/realms/selmag
+      client:
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8082/realms/selmag
+        registration:
+          keycloak:
+            authorization-grant-type: client_credentials
+            scope:
+              - metrics_server
+            client-id: feedback-service-metrics-client
+            client-secret: Qa7SFacHSRVKdmjo0EEmiCou1SjFicur
+management:
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: '*'
