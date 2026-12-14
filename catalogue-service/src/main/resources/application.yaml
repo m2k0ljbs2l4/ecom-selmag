@@ -1,11 +1,30 @@
 server:
   port: 8081
 spring:
+  boot:
+    admin:
+      client:
+        url: http://localhost:8085
+        instance:
+          name: catalogue-service
+          service-host-type: ip
+        enabled: true
   security:
     oauth2:
       resourceserver:
         jwt:
           issuer-uri: http://localhost:8082/realms/selmag
+      client:
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8082/realms/selmag
+        registration:
+          keycloak:
+            authorization-grant-type: client_credentials
+            scope:
+              - metrics_server
+            client-id: catalog-service-metrics-client
+            client-secret: yl83mA8w0k6Rz6oeEE8YtWyizWgf523z
   datasource:
     url: jdbc:postgresql://localhost:5434/catalogue
     username: catalogue
@@ -19,3 +38,14 @@ spring:
   logging:
     level:
       sql: info
+      org.springframework.security: trace
+management:
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: '*'
