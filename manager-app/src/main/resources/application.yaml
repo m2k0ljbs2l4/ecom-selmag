@@ -10,6 +10,8 @@ selmag:
       registration-id: keycloak
 
 spring:
+  application:
+    name: selmag-manager-app
   boot:
     admin:
       client:
@@ -36,11 +38,11 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://localhost:8082/realms/selmag
+          issuer-uri: http://host.docker.internal:8082/realms/selmag
       client:
         provider:
           keycloak:
-            issuer-uri: http://localhost:8082/realms/selmag
+            issuer-uri: http://host.docker.internal:8082/realms/selmag
             user-name-attribute: preferred_username
         registration:
           keycloak:
@@ -67,4 +69,6 @@ management:
   endpoints:
     web:
       exposure:
-        include: '*'
+        include:
+          - health
+          - prometheus

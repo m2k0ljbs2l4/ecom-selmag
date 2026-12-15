@@ -45,7 +45,10 @@ public class SecurityBeans {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
                 .authorizeHttpRequests(authorizeHttpRequests ->
-                        authorizeHttpRequests.anyRequest().hasRole("MANAGER"))
+                        authorizeHttpRequests
+                                .requestMatchers("/actuator/**").hasAuthority("SCOPE_metrics")
+                                .anyRequest().denyAll())
+//                                .anyRequest().hasRole("MANAGER"))
                 .oauth2Login(Customizer.withDefaults())
                 .oauth2Client(Customizer.withDefaults())
                 .build();

@@ -45,7 +45,7 @@ public class ClientBeans {
                         OAuth2AuthorizedClient authorizedClient = authorizedClientManager
                                 .authorize(OAuth2AuthorizeRequest
                                         .withClientRegistrationId("metrics")
-                                        .principal("catalogue-service-metrics-client")
+                                        .principal("manager-app-metrics-client")
                                         .build());
                         request.getHeaders().setBearerAuth(authorizedClient.getAccessToken().getTokenValue());
                     }
